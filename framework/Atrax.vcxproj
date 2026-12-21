@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E8E2A120-F848-5879-962A-04B61DF37E57}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>Atrax</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\msbuild\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;IMGUI_DISABLE_DEFAULT_SHELL_FUNCTIONS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)headers;$(ProjectDir)widgets;$(ProjectDir)..\thirdparty\imgui;$(ProjectDir)data;$(ProjectDir)data\fonts;$(ProjectDir)data\art;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+    </ClCompile>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)headers;$(ProjectDir)widgets;$(ProjectDir)..\thirdparty\imgui;$(ProjectDir)data;$(ProjectDir)data\fonts;$(ProjectDir)data\art;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;dwmapi.lib;dcomp.lib;windowscodecs.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="data\art\oni.gif" />
+    <None Include="data\fonts\fa-brands-400.ttf" />
+    <None Include="data\fonts\fa-solid-900.ttf" />
+    <None Include="data\fonts\FontAwesome-LICENSE.txt" />
+    <None Include="data\fonts\Inter-685.ttf" />
+    <None Include="data\fonts\Inter-Black.ttf" />
+    <None Include="data\fonts\Inter-OFL.txt" />
+    <None Include="data\fonts\ChakraPetch-Medium.ttf" />
+    <None Include="data\fonts\OFL.txt" />
+    <ClCompile Include="main.cpp" />
+    <ClInclude Include="settings\layout.hpp" />
+    <ClCompile Include="helpers\render.cpp" />
+    <ClInclude Include="helpers\render.hpp" />
+    <ResourceCompile Include="data\assets.rc" />
+    <ClInclude Include="data\oni.hpp" />
+    <ClInclude Include="data\oni_dx11.hpp" />
+    <ClInclude Include="data\oni_frames.hpp" />
+    <ClCompile Include="gui.cpp" />
+    <ClInclude Include="headers\screen.hpp" />
+    <ClInclude Include="widgets\controls.hpp" />
+    <ClInclude Include="widgets\draw.hpp" />
+    <ClInclude Include="tests\replay.hpp" />
+    <ClInclude Include="..\thirdparty\imgui\imconfig.h" />
+    <ClCompile Include="..\thirdparty\imgui\imgui.cpp" />
+    <ClInclude Include="..\thirdparty\imgui\imgui.h" />
+    <ClCompile Include="..\thirdparty\imgui\imgui_draw.cpp" />
+    <ClCompile Include="..\thirdparty\imgui\imgui_impl_dx11.cpp" />
+    <ClInclude Include="..\thirdparty\imgui\imgui_impl_dx11.h" />
+    <ClCompile Include="..\thirdparty\imgui\imgui_impl_win32.cpp" />
+    <ClInclude Include="..\thirdparty\imgui\imgui_impl_win32.h" />
+    <ClInclude Include="..\thirdparty\imgui\imgui_internal.h" />
+    <ClCompile Include="..\thirdparty\imgui\imgui_tables.cpp" />
+    <ClCompile Include="..\thirdparty\imgui\imgui_widgets.cpp" />
+    <ClInclude Include="..\thirdparty\imgui\imstb_rectpack.h" />
+    <ClInclude Include="..\thirdparty\imgui\imstb_textedit.h" />
+    <ClInclude Include="..\thirdparty\imgui\imstb_truetype.h" />
+    <None Include="..\thirdparty\imgui\LICENSE.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
